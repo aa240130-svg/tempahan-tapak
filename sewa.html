@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>RentNGo - Sewaan Tapak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 RentNGo</h1>
+        <h3>Borang Sewaan Tapak</h3>
+        <form id="rentalForm">
+            <label>Nama Penuh:</label>
+            <input type="text" id="name" placeholder="Nama Penuh" required><br>
+            <label>NRIC</label>
+            <input type="text" id="ic" placeholder="Nombor IC" required><br>
+            <label>Nombor lesen:</label>
+            <input type="text" id="licenseNo" placeholder="Nombor Lesen" required><br>
+            
+            <label>Pilihan Tapak:</label>
+            <select id="tapak">
+                <option value="A">Tapak A</option>
+                <option value="B">Tapak B</option>
+                <option value="C">Tapak C</option>
+            </select><br>
+
+            <label>Muat Naik Gambar Lesen:</label>
+            <input type="file" id="licenseImg" accept=".jpg, .jpeg" required><br>
+
+            <button type="submit">Hantar Permohonan</button>
+        </form>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        <button onclick="window.location.href='admin.html'" style="background: #95a5a6; width: 100%;">Log Masuk Admin</button>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        <button onclick="window.location.href='index.html'" style="background: #95a5a6; width: 100%;">Kembali</button>
+
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

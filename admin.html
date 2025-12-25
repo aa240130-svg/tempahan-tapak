@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>RentNGo - Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div id="loginSection" class="container">
+        <h1>Admin RentNGo</h1>
+        <h3>Sila Log Masuk</h3>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Log Masuk</button>
+        </form>
+        <p id="errorMessage" style="color:red; text-align:center; display:none;">Katalaluan Salah!</p>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        <button onclick="window.location.href='sewa.html'" style="background: #95a5a6; width: 100%;">⬅ Kembali ke Laman Customer</button>
+</div>
+    </div>
+
+    <div id="adminDashboard" class="admin-container" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Dashboard Admin</h1>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+            <button onclick="logout()" style="background: #e74c3c;">Logout</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>IC</th>
+                    <th>No. Lesen</th>
+                    <th>Tapak</th>
+                    <th>Gambar</th>
+                    <th>Tindakan</th>
+                </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+        </table><br>
+        
+        <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin-top: 20px; border: 1px solid #e2e8f0;">
+        <h3>⚙️ Pengurusan Bilangan Tapak</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px;">
+            <div style="flex: 1; min-width: 150px;">
+                <label><strong>Tapak A</strong></label>
+                <div style="font-size: 0.85em; color: #64748b;">Tersedia: <span id="adminBakiA" style="color: #2ecc71; font-weight: bold;">-</span></div>
+                <input type="number" id="limitA" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Had Baru">
+            </div>
+            <div style="flex: 1; min-width: 150px;">
+                <label><strong>Tapak B</strong></label>
+                <div style="font-size: 0.85em; color: #64748b;">Tersedia: <span id="adminBakiB" style="color: #2ecc71; font-weight: bold;">-</span></div>
+                <input type="number" id="limitB" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Had Baru">
+            </div>
+            <div style="flex: 1; min-width: 150px;">
+                <label><strong>Tapak C</strong></label>
+                <div style="font-size: 0.85em; color: #64748b;">Tersedia: <span id="adminBakiC" style="color: #2ecc71; font-weight: bold;">-</span></div>
+                <input type="number" id="limitC" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Had Baru">
+            </div><br>
+
+            <button onclick="saveLimits()" style="background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 15px;">Simpan Had Baru</button>
+        </div><br>
+        <div style="margin-bottom: 15px;">
+                <button onclick="exportToExcel()" style="background: #27ae60;">📊 Muat Turun Excel</button>
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
